@@ -15,6 +15,7 @@ struct BinaryTreeNode{
 };
 
 void inorder(BinaryTreeNode* root);
+void preorder(BinaryTreeNode* root);
 
 int main() {
 
@@ -25,9 +26,19 @@ int main() {
 
 void inorder(BinaryTreeNode* root){
 	if(root == nullptr){
-	return;
+		return;
 	}
+
 	inorder(root->left);
 	cout << root->data << " ";
 	inorder(root->right);
+}
+void preorder(BinaryTreeNode* root){
+	if(root == nullptr){
+		return;
+	}
+
+	cout << root->data << " ";
+	preorder(root->left);
+	preorder(root->right);
 }
